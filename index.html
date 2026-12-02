@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Atchafalaya Shoreline Research</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+ 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+</head>
+
+<body>
+
+<nav>
+    <strong>Coastal Research | UH</strong>
+    <a href="#home">Home</a>
+    <a href="#background">Background</a>
+    <a href="#methods">Methods</a>
+    <a href="#maps">Maps</a>
+    <a href="#results">Results</a>
+</nav>
+
+<header id="home">
+    <h1>Comparing Shoreline Change in the
+        Atchafalaya and Wax Lake</h1>
+    <h2>2016–2026</h2>
+    <p>University of Houston</p>
+    <p>Remote Sensing Research Project</p>
+    <a class="button" href="#maps">Explore Maps</a>
+</header>
+<section>
+    <h2>Geographic Study Area</h2>
+    <div id="map" style="height:500px"></div>
+</section>
+<section id="background">
+    <h2>Research Background</h2>
+    <p>Louisianas coast is losing an estimated football field size of land every hour (16.57 mi^2 per year) (USGS), driven by subsidence, 
+    sea-level rise, reduced sediment supply etc. However, the Atchafalaya and Wax delta are unique as they are actively prograding. Therefore, investigating and understanding shoreline growth patterns is significant as it impacts infrastructure, coastal ecosystems.
+.</p>
+</section>
+
+<section id="methods">
+    <h2>Methodology</h2>
+    <ol>
+        <li>Satellite imagery acquisition</li>
+        <li>Image preprocessing</li>
+        <li>NDWI calculation</li>
+        <li>Land and water classification</li>
+        <li>Shoreline extraction</li>
+        <li>Change detection and analysis</li>
+    </ol>
+</section>
+
+<section id="maps">
+    <h2>Interactive Satellite Imagery</h2>
+
+    <label>Select observation year:</label>
+
+    <select id="year" onchange="changeMap()">
+        <option value="2016">2016</option>
+        <option value="2018">2018</option>
+        <option value="2026">2026</option>
+    </select>
+
+    <img id="satellite"
+         src="images/ndwi_2016.png"
+         alt="NDWI satellite map">
+</section>
+
+
+<section id="results">
+
+    <h2>Research Results</h2>
+
+    <div class="research-findings">
+
+        <h3>Key Research Findings</h3>
+
+        <ul>
+            <li>
+                The NDWI maps indicate a loss of land 
+                between 2016 and 2018, followed by 
+                substantial land growth between 
+                2018 and 2026.
+            </li>
+
+            <li>
+                The thematic change map from 2016 
+                to 2026 shows a smaller amount of 
+                change compared to the change 
+                observed between 2017 and 2026.
+            </li>
+
+            <li>
+                The mean delta radius graphs 
+                demonstrate an overall growth 
+                trend over the ten-year study period.
+            </li>
+
+            <li>
+                A noticeable decline in mean delta 
+                radius occurred in 2017, followed 
+                by a gradual recovery in 2018 
+                and 2019.
+            </li>
+            <li>
+    The NDWI maps indicate a 
+    <strong>loss of land between 2016 and 2018</strong>,
+    followed by 
+    <strong>land growth between 2018 and 2026</strong>.
+</li>
+        </ul>
+
+    </div>
+
+    <!-- NDWI Analysis -->
+
+    <h3 class="result-heading">
+        Normalized Difference Water Index (NDWI)
+    </h3>
+
+    <p>
+        Temporal comparison of NDWI imagery in the
+        Atchafalaya and Wax Lake deltas between
+        2016 and 2026.
+    </p>
+
+    <div class="ndwi-grid">
+        <div class="result-card">
+            <h3>2016</h3>
+            <a href="images/ndwi_2016.png"
+               target="_blank" rel="noopener">
+                <img src="images/ndwi_2016.png"
+                     alt="NDWI Map 2016">
+            </a>
+            <p>Figure 1. NDWI imagery in 2016.</p>
+        </div>
+
+        <div class="result-card">
+            <h3>2018</h3>
+            <a href="images/ndwi_2018.png"
+               target="_blank" rel="noopener">
+                <img src="images/ndwi_2018.png"
+                     alt="NDWI Map 2018">
+            </a>
+            <p>Figure 2. NDWI imagery in 2018.</p>
+        </div>
+
+        <div class="result-card">
+            <h3>2026</h3>
+            <a href="images/ndwi_2026.png"
+               target="_blank" rel="noopener">
+                <img src="images/ndwi_2026.png"
+                     alt="NDWI Map 2026">
+            </a>
+            <p>Figure 3. NDWI imagery in 2026.</p>
+        </div>
+
+    </div>
+
+    <!-- Thematic Change Detection -->
+    <h3 class="result-heading">
+        Thematic Change Detection
+    </h3>
+
+    <p>
+        Spatial analysis of land gain, land loss,
+        and shoreline evolution in both deltas.
+    </p>
+
+    <div class="thematic-grid">
+
+        <div class="result-card">
+            <h3>2016–2026</h3>
+            <a href="images/thematic_change_2016_2026.png"
+               target="_blank" rel="noopener">
+                <img src="images/thematic_change_2016_2026.png"
+                     alt="Thematic change map from 2016 to 2026">
+            </a>
+            <p>
+                Figure 4. Thematic change detection
+                between 2016 and 2026.
+            </p>
+        </div>
+
+        <div class="result-card">
+            <h3>2017–2026</h3>
+            <a href="images/thematic_change_2017_2026.png"
+               target="_blank" rel="noopener">
+                <img src="images/thematic_change_2017_2026.png"
+                     alt="Thematic change map from 2017 to 2026">
+            </a>
+            <p>
+                Figure 5. Thematic change detection
+                between 2017 and 2026.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+    <h2>Conclusion</h2>
+    <p>While our results show that there has been both progradation and recession, overall, both deltas are gaining land. After destructive events such as 2017 Hurricane Harvey, the delta has not only been able to recover but grow since then unlike the rest of Louisiana Coast. Interestingly, the 2018 shoreline was more receded than the recently post Harvey 2017 shoreline. Possibly from loss of vegetation, decreasing the shorelines retention, leaving it more susceptible to winter floods. Additionally, Wax lake experienced a larger recession and progradation than Atchafalaya Delta, likely from the coastal protection that the nearby barrier island provides for the Atchafalaya.
+        .</p>
+</section>
+
+<section>
+    <h2>Research Poster</h2>
+    <a href="documents/research_poster.pdf">
+        View Research Poster
+    </a>
+</section>
+<section>
+    <h2>2016 vs. 2026 Comparison</h2>
+
+    <div style="position:relative">
+        <img src="images/ndwi_2026.png"
+             style="display:block;margin:0">
+
+        <img src="images/ndwi_2016.png"
+             id="before"
+             style="position:absolute;
+                    inset:0;
+                    margin:0;
+                    height:100%;
+                    clip-path:inset(0 50% 0 0)">
+    </div>
+
+    <input type="range"
+           min="0" max="100" value="50"
+           style="width:100%"
+           oninput="document.getElementById('before')
+           .style.clipPath =
+           'inset(0 '+(100-this.value)+'% 0 0)'">
+</section>
+<footer>
+    University of Houston |
+    Remote Sensing Research | 2026
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
